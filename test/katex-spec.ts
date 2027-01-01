@@ -1865,6 +1865,18 @@ describe("A font parser", function() {
         expect(built).toMatchSnapshot();
     });
 
+    it("\\mathit inside \\boldsymbol should stay bold", () => {
+        const markup = katex.renderToString(
+            r`\boldsymbol{\mathit{A\Omega}\varOmega}`);
+        expect(markup).toContain('<span class="mord mathbfit">A\u03A9</span>');
+        expect(markup).toContain('<span class="mord mathbfit">\u03A9</span>');
+        expect(markup).not.toContain('class="mord mathit"');
+
+        // \boldsymbol inside \mathit stays \boldsymbol.
+        expect(katex.renderToString(r`\mathit{\boldsymbol{A}}`))
+            .toContain('class="mord boldsymbol"');
+    });
+
     it("old-style fonts work like new-style fonts", () => {
         expect`\rm xyz`.toParseLike`\mathrm{xyz}`;
         expect`\sf xyz`.toParseLike`\mathsf{xyz}`;
@@ -2167,6 +2179,19 @@ describe("A MathML font tree-builder", function() {
         expect(markup).toContain("<mi>\u03A9</mi>");   // \Omega
         expect(markup).toContain("<mi>\u0131</mi>");   // \imath
         expect(markup).toContain("<mo>+</mo>");
+    });
+
+    it("should render \\boldsymbol{\\mathit{" + contents + "}} with the correct mathvariants", function() {
+        const tex = `\\boldsymbol{\\mathit{${contents}}}`;
+        const tree = getParsed(tex);
+        const markup = buildMathML(tree, tex, defaultOptions).toMarkup();
+        expect(markup).toContain("<mi mathvariant=\"bold-italic\">A</mi>");
+        expect(markup).toContain("<mi mathvariant=\"bold-italic\">x</mi>");
+        expect(markup).toContain("<mn mathvariant=\"bold-italic\">2</mn>");
+        expect(markup).toContain("<mi mathvariant=\"bold-italic\">\u03c9</mi>");   // \omega
+        expect(markup).toContain("<mi mathvariant=\"bold-italic\">\u03A9</mi>");   // \Omega
+        expect(markup).toContain("<mi mathvariant=\"bold-italic\">\u0131</mi>");   // \imath
+        expect(markup).toContain("<mo mathvariant=\"bold-italic\">+</mo>");
     });
 
     it("should render \\mathnormal{" + contents + "} with the correct mathvariants", function() {

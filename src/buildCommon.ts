@@ -74,7 +74,8 @@ export const makeSymbol = function(
     let symbolNode;
     if (metrics) {
         let italic = metrics.italic;
-        if (mode === "text" || (options && options.font === "mathit")) {
+        if (mode === "text" || (options && (options.font === "mathit" ||
+                                            options.font === "mathbfit"))) {
             italic = 0;
         }
         symbolNode = new SymbolNode(
@@ -119,7 +120,7 @@ export const mathsym = function(
     // text ordinal and is therefore not present as a symbol in the symbols
     // table for text, as well as a special case for boldsymbol because it
     // can be used for bold + and -
-    if (options.font === "boldsymbol" &&
+    if ((options.font === "boldsymbol" || options.font === "mathbfit") &&
         lookupSymbol(value, "Main-Bold", mode).metrics) {
         return makeSymbol(value, "Main-Bold", mode, options,
             classes.concat(["mathbf"]));
@@ -193,7 +194,10 @@ export const makeOrd = function(
     } else if (fontOrFamily) {
         let fontName;
         let fontClasses;
-        if (fontOrFamily === "boldsymbol") {
+        if (fontOrFamily === "boldsymbol" || (fontOrFamily === "mathbfit" &&
+                !lookupSymbol(text, fontMap.mathbfit.fontName, mode).metrics)) {
+            // Glyphs missing from Main-BoldItalic (e.g. lowercase Greek)
+            // fall back to the same fonts as \boldsymbol.
             const fontData = boldSymbol(text, mode, type);
             fontName = fontData.fontName;
             fontClasses = [fontData.fontClass];
@@ -714,6 +718,10 @@ export const fontMap: Record<string, {
     "mathit": {
         variant: "italic",
         fontName: "Main-Italic",
+    },
+    "mathbfit": {
+        variant: "bold-italic",
+        fontName: "Main-BoldItalic",
     },
     "mathnormal": {
         variant: "italic",

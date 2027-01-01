@@ -63,6 +63,7 @@ const mathFontVariants: Partial<
     mathit: "italic",
     boldsymbol: (group) => (group.type === "textord" ? "bold" : "bold-italic"),
     mathbf: "bold",
+    mathbfit: "bold-italic",
     mathbb: "double-struck",
     mathsfit: "sans-serif-italic",
     mathfrak: "fraktur",

@@ -56,6 +56,7 @@ export type MathFont =
     | "mathrm"
     | "mathit"
     | "mathbf"
+    | "mathbfit"
     | "mathnormal"
     | "mathsfit"
     | "mathbb"

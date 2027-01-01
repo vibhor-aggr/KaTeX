@@ -233,6 +233,12 @@ class Options {
      * @type {[type]}
      */
     withFont(font: MathFont): Options {
+        // Inside \boldsymbol, \mathit stays bold, like in the bold math
+        // version that amsbsy's \boldsymbol switches to.
+        if (font === "mathit" &&
+            (this.font === "boldsymbol" || this.font === "mathbfit")) {
+            font = "mathbfit";
+        }
         return this.extend({font});
     }
 

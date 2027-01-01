@@ -120,6 +120,12 @@ $display-margin: 1em 0 !default;
         font-weight: bold;
     }
 
+    .mathbfit {
+        font-family: KaTeX_Main;
+        font-weight: bold;
+        font-style: italic;
+    }
+
     .boldsymbol {
         font-family: KaTeX_Math;
         font-weight: bold;
