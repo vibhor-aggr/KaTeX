@@ -121,6 +121,11 @@ defineMacro("\\char", function(context) {
             throw new ParseError("\\char` missing argument");
         } else {
             number = token.text.charCodeAt(0);
+            // A character outside the BMP is lexed as a surrogate pair.
+            if (number >= 0xd800 && number <= 0xdbff) {
+                number = (number - 0xd800) * 0x400 +
+                    (token.text.charCodeAt(1) - 0xdc00) + 0x10000;
+            }
         }
     } else {
         base = 10;

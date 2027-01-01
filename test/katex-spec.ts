@@ -3932,6 +3932,11 @@ describe("A macro expander", function() {
         expect(parsed[0].text).toEqual("𝟙");
     });
 
+    it("\\char` handles characters outside the BMP", () => {
+        expect("\\char`𝟙").toParseLike`\char"1d7d9`;
+        expect("\\char`𝟙").toParseLike`\char120793`;
+    });
+
     it("\\char accepts the first and last code point of every plane", () => {
         for (let plane = 0; plane <= 0x10; plane++) {
             for (const code of [plane * 0x10000, plane * 0x10000 + 0xffff]) {
